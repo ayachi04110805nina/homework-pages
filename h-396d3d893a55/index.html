@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japanese">
+<meta name="theme-color" content="#fff7ec">
+<title>My Japanese Homework</title>
+<style>
+/* VOICE: やさしく励ます先生 / IDEA: 毎日ひらく自分だけの宿題ノート、新しい回が一番上 / PICTURE: シート画像そのもの / COLOUR and TYPE: シートと同じクリーム地・オレンジのアクセント、丸ゴシック / LAYOUT: スマホ1列、今回の分は開いた状態、前の回はたたむ */
+:root{--bg:#fff7ec;--ink:#3d3a4b;--sub:#6d6880;--pn:#fff;--ac:#f2a65a;--ok:#3fae8f;--line:#eadfce}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 12px 70px}
+header{padding:6px 6px 14px}
+h1{font-size:25px;line-height:1.25;margin:0}
+.lead{color:var(--sub);margin:4px 0 0;font-size:15px}
+.home{background:var(--pn);border-radius:16px;margin:0 0 16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.home summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:15px;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.home summary::-webkit-details-marker{display:none}
+.home summary::after{content:"＋";color:var(--sub)}
+.home[open] summary::after{content:"−"}
+.home ol{margin:0;padding:0 16px 14px 36px;font-size:15px;color:var(--sub)}
+.home b{color:var(--ink)}
+.day{background:var(--pn);border-radius:20px;margin:0 0 16px;box-shadow:0 3px 12px rgba(0,0,0,.06);overflow:hidden}
+.day>summary{list-style:none;cursor:pointer;padding:16px 16px 14px;display:block}
+.day>summary::-webkit-details-marker{display:none}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date{font-size:14px;color:var(--sub)}
+.new{background:var(--ac);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px}
+.prog{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+.prog.done{color:var(--ok);font-weight:700}
+.day h2{font-size:19px;line-height:1.35;margin:4px 0 0}
+.more{font-size:13px;color:var(--sub);margin-top:4px}
+.day[open] .more{display:none}
+.todo{margin:0 16px 6px;padding:12px 14px;background:#fff3e2;border-radius:14px;font-size:15px}
+.todo p{margin:0 0 4px;font-weight:700}
+.todo ul{margin:0;padding-left:20px}
+.sheet{padding:14px 12px 4px}
+.sheet+.sheet{border-top:1px dashed var(--line)}
+.lab{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:15px}
+.lab .n{flex:none;width:26px;height:26px;border-radius:50%;background:#efe6d8;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sheet img{width:100%;height:auto;display:block;border-radius:12px;background:#f3ece2;cursor:zoom-in}
+.ck{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:10px 0 8px;border:2px solid var(--line);border-radius:14px;background:var(--pn);color:var(--sub);font:inherit;font-size:16px;cursor:pointer}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.zoom{position:fixed;inset:0;z-index:9;background:rgba(20,18,26,.94);display:none;flex-direction:column}
+.zoom.show{display:flex}
+.zbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px 10px;color:#fff}
+.zbar span{flex:1;font-size:15px}
+.zbar button{min-width:48px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:18px;cursor:pointer}
+.zimg{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 6px max(10px,env(safe-area-inset-bottom))}
+.zimg img{width:100%;height:auto;display:block;border-radius:8px}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
+</style></head><body><main>
+<header>
+<h1>📚 My Japanese Homework</h1>
+<p class="lead">Open this page every day. The newest homework is at the top.<br>まいにち みてね！</p>
+</header>
+<details class="home">
+<summary>📱 Put this page on your home screen</summary>
+<ol>
+<li><b>iPhone (Safari):</b> tap <b>Share</b> ⬆️ → <b>Add to Home Screen</b></li>
+<li><b>Android (Chrome):</b> tap <b>⋮</b> → <b>Add to Home screen</b></li>
+<li>Now you can open it with one tap, like an app!</li>
+</ol>
+</details>
+<div id="list"></div>
+<footer>Tap a sheet to make it bigger 🔍</footer>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Sheet">
+<div class="zbar"><button id="zp" aria-label="Previous">‹</button><span id="zt"></span><button id="zn" aria-label="Next">›</button><button id="zx" aria-label="Close">✕</button></div>
+<div class="zimg" id="zi"><img id="zimg" alt=""></div>
+</div>
+<script>
+const D=[{"date": "2026-12-02", "title": "Hiragana ま・や・ら・わ lines + today's review + next lesson", "todo": ["Learn ま・や・ら・わ lines (16 letters)", "Try the “Say it!” phrases", "Read today's review", "Take a look at 〜じかん before our next lesson"], "sheets": [{"src": "img/2026-12-02_01.jpg", "label": "ま line ・ letters"}, {"src": "img/2026-12-02_02.jpg", "label": "ま line ・ words"}, {"src": "img/2026-12-02_03.jpg", "label": "や line ・ letters"}, {"src": "img/2026-12-02_04.jpg", "label": "や line ・ words"}, {"src": "img/2026-12-02_05.jpg", "label": "ら line ・ letters"}, {"src": "img/2026-12-02_06.jpg", "label": "ら line ・ words"}, {"src": "img/2026-12-02_07.jpg", "label": "わ・を・ん ・ letters"}, {"src": "img/2026-12-02_08.jpg", "label": "わ・を・ん ・ words"}, {"src": "img/2026-12-02_09.jpg", "label": "Say it! ・ When you eat"}, {"src": "img/2026-12-02_10.jpg", "label": "Today's review"}, {"src": "img/2026-12-02_11.jpg", "label": "Next lesson ・ 〜じかん"}]}, {"date": "2026-11-27", "title": "Hiragana た・な・は lines + today's review", "todo": ["Learn た・な・は lines (15 letters)", "Read the review and the も sheet"], "sheets": [{"src": "img/2026-11-27_01.jpg", "label": "た line ・ letters"}, {"src": "img/2026-11-27_02.jpg", "label": "た line ・ words"}, {"src": "img/2026-11-27_03.jpg", "label": "な line ・ letters"}, {"src": "img/2026-11-27_04.jpg", "label": "な line ・ words"}, {"src": "img/2026-11-27_05.jpg", "label": "は line ・ letters"}, {"src": "img/2026-11-27_06.jpg", "label": "は line ・ words"}, {"src": "img/2026-11-27_07.jpg", "label": "Today's review"}, {"src": "img/2026-11-27_08.jpg", "label": "も (also)"}]}, {"date": "2026-11-25", "title": "Hiragana あ・か・さ lines + today's review", "todo": ["Learn あ・か・さ lines (15 letters)", "Read the review"], "sheets": [{"src": "img/2026-11-25_01.jpg", "label": "あ line ・ letters"}, {"src": "img/2026-11-25_02.jpg", "label": "あ line ・ words"}, {"src": "img/2026-11-25_03.jpg", "label": "か line ・ letters"}, {"src": "img/2026-11-25_04.jpg", "label": "か line ・ words"}, {"src": "img/2026-11-25_05.jpg", "label": "さ line ・ letters"}, {"src": "img/2026-11-25_06.jpg", "label": "さ line ・ words"}, {"src": "img/2026-11-25_07.jpg", "label": "Today's review"}]}], KEY="hw-h-396d3d893a55";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const fmt=s=>{const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
+const list=document.getElementById("list"), all=[];
+D.forEach((d,di)=>{
+  const det=document.createElement("details");det.className="day";if(di===0)det.open=true;
+  const sm=document.createElement("summary");
+  sm.innerHTML=`<div class="top"><span class="date"></span>${di===0?'<span class="new">NEW</span>':""}<span class="prog"></span></div><h2></h2><div class="more">Tap to open ▾</div>`;
+  sm.querySelector(".date").textContent=fmt(d.date);sm.querySelector("h2").textContent=d.title;
+  det.appendChild(sm);
+  if(d.todo.length){const t=document.createElement("div");t.className="todo";t.innerHTML="<p>✏️ Homework</p><ul></ul>";
+    d.todo.forEach(x=>{const li=document.createElement("li");li.textContent=x;t.querySelector("ul").appendChild(li)});det.appendChild(t)}
+  const prog=sm.querySelector(".prog"), paints=[];
+  const upd=()=>{const n=d.sheets.filter((s,i)=>saved[d.date+"/"+i]).length;prog.textContent=n===d.sheets.length?"✔ All done!":`${n} / ${d.sheets.length} ✔`;prog.classList.toggle("done",n===d.sheets.length)};
+  d.sheets.forEach((s,i)=>{
+    const idx=all.length;all.push(s);
+    const box=document.createElement("div");box.className="sheet";
+    box.innerHTML=`<div class="lab"><span class="n">${i+1}</span><span></span></div><img loading="${di===0?"eager":"lazy"}" alt=""><button class="ck" type="button"></button>`;
+    box.querySelector(".lab span:last-child").textContent=s.label;
+    const im=box.querySelector("img");im.src=s.src;im.alt=s.label;im.addEventListener("click",()=>open(idx));
+    const b=box.querySelector(".ck"),k=d.date+"/"+i;
+    const paint=()=>{const n=d.sheets.filter((s,j)=>saved[d.date+"/"+j]).length;b.classList.toggle("on",!!saved[k]);b.textContent=saved[k]?`✔ Studied!  (${n} / ${d.sheets.length})`:"I studied this"};
+    paints.push(paint);
+    b.addEventListener("click",()=>{saved[k]=!saved[k];save();paints.forEach(f=>f());upd()});paint();
+    det.appendChild(box);
+  });
+  upd();list.appendChild(det);
+});
+const Z=document.getElementById("zoom"),ZI=document.getElementById("zimg");let cur=0;
+function open(i){cur=(i+all.length)%all.length;ZI.src=all[cur].src;ZI.alt=all[cur].label;document.getElementById("zt").textContent=all[cur].label;document.getElementById("zi").scrollTop=0;Z.classList.add("show")}
+document.getElementById("zx").onclick=()=>Z.classList.remove("show");
+document.getElementById("zp").onclick=()=>open(cur-1);
+document.getElementById("zn").onclick=()=>open(cur+1);
+document.addEventListener("keydown",e=>{if(!Z.classList.contains("show"))return;if(e.key==="Escape")Z.classList.remove("show");if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
+</script></body></html>
