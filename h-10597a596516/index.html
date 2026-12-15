@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
 <div class="zimg" id="zi"><img id="zimg" alt=""></div>
 </div>
 <script>
-const D=[{"date": "2026-12-15", "title": "はじめてのレッスン：ふりかえり＋学習プラン", "todo": ["今日のまとめを読む（〜てくれる・オノマトペ・美容院と病院・インターン）", "学習プランを見る"], "sheets": [{"src": "img/2026-12-15_01.jpg", "label": "今日のまとめ"}, {"src": "img/2026-12-15_02.jpg", "label": "あなたの学習プラン"}]}], KEY="hw-h-10597a596516";
+const D=[{"date": "2026-12-15", "title": "体験レッスンのふりかえり＋学習の地図", "todo": ["今日のまとめを読む（くれる・もらう／オノマトペ／美容院と病院／インターン）", "学習の地図とプランを見る"], "sheets": [{"src": "img/2026-12-15_01.jpg", "label": "今日のまとめ"}, {"src": "img/2026-12-15_02.jpg", "label": "あなたの学習の地図"}, {"src": "img/2026-12-15_03.jpg", "label": "あなたの学習プラン"}]}], KEY="hw-h-10597a596516";
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const fmt=s=>{const d=new Date(s+"T12:00:00");return d.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})};
